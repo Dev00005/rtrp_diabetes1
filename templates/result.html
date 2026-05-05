@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Result | Advanced Diabetes Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container result-page">
+        <header>
+            <h1>Assessment <span>Result</span></h1>
+            <p>Individual health analysis and dietary recommendations.</p>
+            <div class="nav-links">
+                <a href="/" class="btn-secondary">New Assessment</a>
+                <a href="/history-page" class="btn-secondary">History</a>
+            </div>
+            <div class="patient-info-header">
+                <p><strong>Patient:</strong> <span id="displayName">--</span></p>
+                <p><strong>Token:</strong> <span id="displayToken">--</span></p>
+            </div>
+        </header>
+
+        <main class="result-layout">
+            <section class="result-card main-assessment">
+                <div class="status-header">
+                    <div id="riskLevel" class="risk-badge">Loading...</div>
+                    <div id="predictionResult" class="prediction-text">Calculating risk score...</div>
+                </div>
+
+                <div class="probability-container">
+                    <div class="probability-bar">
+                        <div id="probabilityFill" class="probability-fill"></div>
+                    </div>
+                    <p id="probabilityText">Score: --/100</p>
+                </div>
+
+                <div class="metrics-summary">
+                    <h3>Your Input Metrics</h3>
+                    <div id="metricsGrid" class="metrics-grid">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn-primary btn-large" onclick="downloadPdf({{ id }})">Download Full Report
+                        (PDF)</button>
+                </div>
+            </section>
+
+            <section class="ai-insights">
+                <div class="card">
+                    <h3>Why this result? (AI Insights)</h3>
+                    <p class="section-subtitle">Factors contributing most to your prediction:</p>
+                    <div class="chart-container">
+                        <canvas id="shapChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dietary-advice">
+                <div class="card">
+                    <h3>Dietary Recommendations</h3>
+                    <p id="generalAdvice" class="general-advice"></p>
+
+                    <div class="dietary-grid">
+                        <div class="dietary-box prefer">
+                            <h4><span class="icon">✔</span> Foods to Prefer</h4>
+                            <ul id="preferList"></ul>
+                        </div>
+                        <div class="dietary-box avoid">
+                            <h4><span class="icon">✖</span> Foods to Avoid</h4>
+                            <ul id="avoidList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const PREDICTION_ID = {{ id }};
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+flask
+flask-cors
+flask-sqlalchemy
+flask-migrate
+scikit-learn
+pandas
+numpy
+joblib
+shap
+reportlab
+matplotlib
+requests
+gunicorn

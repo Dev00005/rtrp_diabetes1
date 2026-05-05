@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Diabetes Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Advanced <span>Diabetes Prediction</span></h1>
+            <p>AI-powered assessment with explainability and reports.</p>
+            <div class="nav-links">
+                <a href="/history-page" class="btn-secondary">View Records & Reports</a>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <section class="form-card">
+                <form id="predictionForm">
+                    <div class="form-grid">
+                        <div class="form-group span-full">
+                            <label for="patientName">Patient Full Name</label>
+                            <input type="text" id="patientName" name="patientName" required
+                                placeholder="Enter patient name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="" disabled selected>Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pregnancies">Pregnancies</label>
+                            <input type="number" id="pregnancies" name="pregnancies" min="0" placeholder="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="glucose">Glucose Level (mg/dL)</label>
+                            <input type="number" id="glucose" name="glucose" required step="any" placeholder="e.g. 120">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bloodPressure">Blood Pressure (mm Hg)</label>
+                            <input type="number" id="bloodPressure" name="bloodPressure" required step="any"
+                                placeholder="e.g. 80">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="insulin">Insulin Level (mu U/ml)</label>
+                            <input type="number" id="insulin" name="insulin" required step="any" placeholder="e.g. 80">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bmi">BMI (Weight in kg/(height in m)²)</label>
+                            <input type="number" id="bmi" name="bmi" required step="any" placeholder="e.g. 26.5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pedigreeFunction">Pedigree Function</label>
+                            <input type="number" id="pedigreeFunction" name="pedigreeFunction" required step="any"
+                                placeholder="e.g. 0.5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" required min="0" placeholder="e.g. 45">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Generate Advanced Assessment</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
